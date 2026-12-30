@@ -6,7 +6,13 @@ Huawei ICT Competition 2026–2027 · Innovation Competition · Northern Africa 
 
 A product of **Ayonsa Phi**, an Ivorian engineering and technology startup founded in Abidjan by Kevin Aidoo, mechatronics engineer.
 
+**🌐 Website: [ayonsaphi.vercel.app](https://ayonsaphi.vercel.app)** · 🎬 [Explainer film](docs/media/ayonsaphi-film-fr.mp4) · 🔧 [Prototype demo](docs/media/demo-voice-relay.mp4) · 🧊 [3D model](hardware/enclosure/Box-AyonsaPhi.stl)
+
 ![AyonsaPhi box, 3D render](docs/media/3d/r-34avant.jpg)
+
+| Working prototype | Inside the 3D enclosure | Exploded view |
+|---|---|---|
+| ![](docs/media/prototype.jpg) | ![](docs/media/3d/r-interieur.jpg) | ![](docs/media/3d/r-eclatee.jpg) |
 
 > 🇫🇷 Résumé : AyonsaPhi est une box Internet sur Raspberry Pi 5. Quand la fibre tombe, elle bascule toute seule sur la 4G, prévient l'utilisateur à la voix, et chaque box devient un capteur réseau : l'opérateur voit les pannes de zone en direct sur une carte. La voix reste sur la box.
 
