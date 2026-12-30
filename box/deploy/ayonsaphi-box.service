@@ -1,0 +1,18 @@
+[Unit]
+Description=AyonsaPhi smart Internet box
+After=network-online.target ModemManager.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/ayonsaphi/box
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/etc/ayonsaphi/secrets.env
+ExecStart=/opt/ayonsaphi/venv/bin/python -m ayonsaphi_box run --config /etc/ayonsaphi/config.yaml
+Restart=always
+RestartSec=3
+# Needed to change default routes
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW
+
+[Install]
+WantedBy=multi-user.target

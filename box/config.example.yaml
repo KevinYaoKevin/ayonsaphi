@@ -1,0 +1,45 @@
+# AyonsaPhi box configuration. Copy to config.yaml and adapt.
+box_id: ayonsaphi-box-001
+mode: simulation          # "simulation" (laptop, no hardware) or "hardware" (Raspberry Pi 5)
+data_dir: ./data
+
+failover:
+  fiber_interface: eth0   # WAN port connected to the fiber ONT / router
+  cellular_interface: wwan0  # SIM7600G-H (or usb0 depending on modem mode)
+  probe_hosts: [1.1.1.1, 8.8.8.8, 9.9.9.9]
+  check_interval_s: 2
+  fail_threshold: 3       # 3 failed checks (about 6 s) -> switch to 4G
+  recover_threshold: 5    # 5 good checks -> back to fiber
+
+modem:
+  serial_port: /dev/ttyUSB2
+  gps_enabled: true
+
+telemetry:
+  state_interval_s: 300   # full state every 5 minutes; events are sent immediately
+
+cloud:
+  backend: local          # none | local | mqtt | huawei_iotda
+  host: localhost
+  port: 1883
+  # --- Huawei Cloud IoTDA (when the account is active) ---
+  # backend: huawei_iotda
+  # host: <your IoTDA device access endpoint>
+  # port: 8883
+  # tls: true
+  # ca_cert: certs/huaweicloud-iot-root-ca.pem
+  # device_id: <device_id from IoTDA console>
+  # device_secret: <set via env AYONSAPHI_IOTDA_SECRET, never commit it>
+  # service_id: AyonsaPhiBox
+
+domotics:
+  broker_host: localhost
+  broker_port: 1883
+  topic_prefix: ayonsaphi/home
+  relays: {salon: 1, chambre: 2, cuisine: 3, exterieur: 4}
+
+assistant:
+  language: fr
+  llm_base_url: ""        # OpenAI-compatible endpoint (Huawei MaaS / DeepSeek). Empty = offline rules
+  llm_api_key: ""         # set via env AYONSAPHI_LLM_API_KEY
+  llm_model: deepseek-v3

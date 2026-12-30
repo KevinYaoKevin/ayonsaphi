@@ -1,0 +1,7 @@
+Flask>=3.0
+pymongo>=4.6
+paho-mqtt>=2.0
+gunicorn>=22.0
+# tests
+mongomock>=4.1
+pytest>=8
